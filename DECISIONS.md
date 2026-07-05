@@ -235,7 +235,6 @@ AI was used as a development assistant for:
 - generating boilerplate
 - improving documentation
 
-
 # Bug Hunt (TaskTicker)
 
 The provided TaskTicker component contained several issues.
