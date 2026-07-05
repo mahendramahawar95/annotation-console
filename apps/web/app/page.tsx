@@ -1,161 +1,68 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, PencilLine } from "lucide-react";
 
-import { useEffect } from "react";
-
-import { useAppDispatch, useAppSelector } from "@repo/store";
-
-import {
-  initializeTasks,
-  selectVisibleTasks,
-  selectLoading,
-  selectError,
-  selectSelectedTask,
-  selectIsStale,
-  taskActions,
-  fetchTasks,
-} from "@repo/store";
-
-import TaskTable from "@/components/tasks/TaskTable";
-import TaskDetails from "@/components/tasks/TaskDetails";
-
-import useTaskFeed from "@/hooks/useTaskFeed";
-import { useTaskSummary } from "@/hooks/useTaskSummary";
-import SearchBar from "@/components/tasks/SearchBar";
-import FilterBar from "@/components/tasks/FilterBar";
-import SortDropdown from "@/components/tasks/SortDropdown";
-import Pagination from "@/components/tasks/Pagination";
-
-export default function HomePage() {
-  const dispatch = useAppDispatch();
-
-  useTaskFeed();
-
-  const tasks = useAppSelector(selectVisibleTasks);
-
-  const loading = useAppSelector(selectLoading);
-
-  const error = useAppSelector(selectError);
-
-  const stale = useAppSelector(selectIsStale);
-
-  const selectedTask = useAppSelector(selectSelectedTask);
-
-  const search = useAppSelector((state) => state.tasks.filters.search ?? "");
-  const status = useAppSelector((state) => state.tasks.filters.status ?? "all");
-  const type = useAppSelector((state) => state.tasks.filters.type ?? "all");
-  const sortBy = useAppSelector((state) => state.tasks.filters.sortBy);
-  const sortOrder = useAppSelector((state) => state.tasks.filters.sortOrder);
-  const page = useAppSelector((state) => state.tasks.filters.page ?? 1);
-  const pageSize = useAppSelector(
-    (state) => state.tasks.filters.pageSize ?? 10,
-  );
-  const total = useAppSelector((state) => state.tasks.total ?? tasks.length);
-
-  useEffect(() => {
-    dispatch(initializeTasks());
-  }, [dispatch]);
-
-  const {
-    summary,
-    loading: summaryLoading,
-    error: summaryError,
-  } = useTaskSummary(selectedTask?.id ?? null);
-
+export default function Page() {
   return (
-    <main className="mx-auto max-w-7xl p-8">
-      <h1 className="mb-8 text-3xl font-bold">Annotation Activity Console</h1>
+    <section className="relative max-w-4xl m-auto mt-4 mb-4 overflow-hidden rounded-3xl border border-slate-200 bg-white px-8 py-16 shadow-xl">
+      {/* Decorative Blur */}
+      <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-blue-100 blur-3xl opacity-40" />
+      <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-indigo-100 blur-3xl opacity-40" />
 
-      {stale && (
-        <div className="mb-4 rounded bg-yellow-100 p-3">
-          Showing cached data...
-        </div>
-      )}
-
-      {error && <div className="mb-4 rounded bg-red-100 p-3">{error}</div>}
-
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-7">
-          {/* Search */}
-
-          <SearchBar
-            value={search}
-            onChange={(value) => dispatch(taskActions.setSearch(value))}
-          />
-
-          <FilterBar
-            status={status}
-            type={type}
-            onStatusChange={(value) =>
-              dispatch(taskActions.setStatusFilter(value))
-            }
-            onTypeChange={(value) => dispatch(taskActions.setTypeFilter(value))}
-          />
-
-          <SortDropdown
-            value={sortBy}
-            onChange={(value) => dispatch(taskActions.setSortBy(value))}
-          />
-          <select
-            className="rounded border p-2"
-            value={sortOrder}
-            onChange={(e) =>
-              dispatch(
-                taskActions.setSortOrder(e.target.value as "asc" | "desc"),
-              )
-            }
-          >
-            <option value="desc">Descending</option>
-            <option value="asc">Ascending</option>
-          </select>
-
-          <button
-            onClick={() => {
-              dispatch(taskActions.resetFilters());
-
-              dispatch(
-                fetchTasks({
-                  page: 1,
-                  pageSize: 20,
-                }),
-              );
-            }}
-            className="rounded bg-gray-200 px-4 py-2 hover:bg-gray-300"
-          >
-            Reset Filters
-          </button>
-
-          {/* Filter */}
-
-          {/* Sort */}
-
-          {/* Pagination */}
-
-          <TaskTable
-            tasks={tasks}
-            loading={loading}
-            selectedTaskId={selectedTask?.id ?? null}
-            onSelect={(task) => dispatch(taskActions.setSelectedTask(task.id))}
-          />
-          <Pagination
-            currentPage={page}
-            pageSize={pageSize}
-            total={total}
-            onChange={(page) => {
-              dispatch(taskActions.setPage(page));
-              dispatch(fetchTasks({ page, pageSize }));
-            }}
-          />
-        </div>
-
-        <div className="col-span-5">
-          <TaskDetails
-            task={selectedTask}
-            summary={summary}
-            summaryLoading={summaryLoading}
-            summaryError={summaryError}
-          />
-        </div>
+      {/* Decorative Dots */}
+      <div className="absolute left-12 top-12 grid grid-cols-5 gap-2 opacity-20">
+        {Array.from({ length: 25 }).map((_, i) => (
+          <span key={i} className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+        ))}
       </div>
-    </main>
+
+      <div className="absolute bottom-12 right-12 grid grid-cols-5 gap-2 opacity-20">
+        {Array.from({ length: 25 }).map((_, i) => (
+          <span key={i} className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+        ))}
+      </div>
+
+      <div className="relative mx-auto text-center">
+        {/* Icon */}
+        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-blue-50 ring-8 ring-blue-100">
+          <PencilLine className="h-10 w-10 text-blue-600" />
+        </div>
+
+        {/* Heading */}
+        <h1 className="mt-10 text-5xl font-extrabold tracking-tight text-slate-900">
+          Welcome to
+          <span className="mt-2 block text-blue-600">Annotation Console</span>
+        </h1>
+
+        {/* Divider */}
+        <div className="mx-auto my-8 h-1 w-20 rounded-full bg-blue-500" />
+
+        {/* Description */}
+        <p className="mx-auto  text-lg leading-8 text-slate-600">
+          Your central workspace for managing annotation tasks, reviewing
+          progress, and collaborating with your team efficiently. Explore your
+          assignments and stay productive with real-time updates.
+        </p>
+
+        {/* Info Box */}
+        <div className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+          <p className="text-base text-slate-700">
+            Click the button below to access the{" "}
+            <span className="font-semibold text-blue-600">
+              Annotation Console
+            </span>{" "}
+            and start managing your annotation tasks.
+          </p>
+        </div>
+
+        {/* Button */}
+        <Link
+          href="/tasks"
+          className="mt-10 inline-flex items-center gap-3 rounded-xl bg-blue-600 px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl"
+        >
+          Go to Annotation Console
+          <ArrowRight className="h-5 w-5" />
+        </Link>
+      </div>
+    </section>
   );
 }

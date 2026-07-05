@@ -9,7 +9,7 @@ interface Props {
 export default function SortDropdown({ value, onChange }: Props) {
   return (
     <select
-      className="mb-4 rounded border p-2"
+      className=" rounded border p-2"
       value={value}
       onChange={(e) => onChange(e.target.value as SortOption)}
     >

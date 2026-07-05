@@ -2,7 +2,6 @@ import "@repo/ui/styles.css";
 import "../styles/globals.css";
 import type { Metadata } from "next";
 // import "./globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import StoreProvider from "./StoreProvider";
 
 export const metadata: Metadata = {
@@ -18,9 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <StoreProvider>
-          <ThemeProvider>{children}</ThemeProvider>
-        </StoreProvider>
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 "use client";
 
+import Loading from "@/app/tasks/loading";
 import { Task, TaskStatus, TaskType } from "@repo/types";
+import Link from "next/link";
 
 interface TaskTableProps {
   tasks: Task[];
@@ -54,12 +56,9 @@ export default function TaskTable({
   tasks,
   loading,
   selectedTaskId,
-  onSelect,
 }: TaskTableProps) {
   if (loading) {
-    return (
-      <div className="rounded-lg border p-6 text-center">Loading tasks...</div>
-    );
+    return <Loading />;
   }
 
   if (tasks.length === 0) {
@@ -85,6 +84,7 @@ export default function TaskTable({
             <th className="p-3 text-right">Annotations</th>
 
             <th className="p-3 text-left">Updated</th>
+            <th className="p-3 text-left">Actions</th>
           </tr>
         </thead>
 
@@ -92,7 +92,6 @@ export default function TaskTable({
           {tasks.map((task, index) => (
             <tr
               key={task.id}
-              onClick={() => onSelect(task)}
               className={`cursor-pointer border-t transition hover:bg-gray-50 ${
                 selectedTaskId === task.id ? "bg-blue-50" : ""
               }`}
@@ -111,6 +110,14 @@ export default function TaskTable({
 
               <td className="p-3">
                 {new Date(task.updatedAt).toLocaleString()}
+              </td>
+              <td className="p-3">
+                <Link
+                  href={`/tasks/${task.id}`}
+                  className="rounded bg-blue-500 px-3 py-1 text-white hover:bg-blue-600"
+                >
+                  View
+                </Link>
               </td>
             </tr>
           ))}

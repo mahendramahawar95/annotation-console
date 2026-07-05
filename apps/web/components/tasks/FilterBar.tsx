@@ -17,7 +17,7 @@ export default function FilterBar({
   onTypeChange,
 }: Props) {
   return (
-    <div className="mb-4 flex gap-4">
+    <div className="flex gap-4">
       <select
         className="rounded border p-2"
         value={status}
