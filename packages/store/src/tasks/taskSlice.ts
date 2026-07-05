@@ -12,7 +12,7 @@ const defaultFilters: TaskFilters = {
   search: "",
   status: "all",
   type: "all",
-
+  cachedTasks: {} as Record<string, Task>,
   page: 1,
   pageSize: 20,
 
@@ -22,7 +22,7 @@ const defaultFilters: TaskFilters = {
 
 const filters: TaskFilters = {
   search: "",
-
+  cachedTasks: {} as Record<string, Task>,
   status: "all",
 
   type: "all",
@@ -41,7 +41,7 @@ const initialState = tasksAdapter.getInitialState({
   error: null as string | null,
   total: 0,
   stale: false,
-
+  cachedTasks: {} as Record<string, Task>,
   // ADD THIS
   selectedTaskId: null as string | null,
 
@@ -178,6 +178,9 @@ const taskSlice = createSlice({
     },
     upsertTask(state, action: PayloadAction<Task>) {
       tasksAdapter.upsertOne(state, action.payload);
+    },
+    cacheTask(state, action: PayloadAction<Task>) {
+      state.cachedTasks[action.payload.id] = action.payload;
     },
     resetFilters(state) {
       state.filters = defaultFilters;

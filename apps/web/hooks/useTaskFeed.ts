@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 
 import { createTaskSocket, getTask } from "@repo/api";
 
-import { taskActions } from "@repo/store";
+import { selectTaskById, store, taskActions } from "@repo/store";
 
 import { normalizeTaskStatus } from "@repo/api";
 
@@ -34,10 +34,16 @@ export default function useTaskFeed() {
             /**
              * Task may not exist yet.
              */
-            const task = await getTask(event.payload.id).catch(() => null);
+            const state = store.getState();
 
-            if (task) {
-              dispatch(taskActions.upsertTask(task));
+            const exists = selectTaskById(state, event.payload.id);
+
+            if (!exists) {
+              const task = await getTask(event.payload.id).catch(() => null);
+
+              if (task) {
+                dispatch(taskActions.cacheTask(task));
+              }
             }
 
             break;

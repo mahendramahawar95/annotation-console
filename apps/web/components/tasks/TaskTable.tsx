@@ -73,6 +73,7 @@ export default function TaskTable({
       <table className="w-full border-collapse">
         <thead className="bg-gray-100">
           <tr>
+            <th className="p-3 text-left">Sr</th>
             <th className="p-3 text-left">Title</th>
 
             <th className="p-3 text-left">Type</th>
@@ -88,7 +89,7 @@ export default function TaskTable({
         </thead>
 
         <tbody>
-          {tasks.map((task) => (
+          {tasks.map((task, index) => (
             <tr
               key={task.id}
               onClick={() => onSelect(task)}
@@ -96,6 +97,8 @@ export default function TaskTable({
                 selectedTaskId === task.id ? "bg-blue-50" : ""
               }`}
             >
+              <td className="p-3 font-medium">{index + 1}</td>
+
               <td className="p-3 font-medium">{task.title}</td>
 
               <td className="p-3">{formatType(task.type)}</td>

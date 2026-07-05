@@ -1,4 +1,4 @@
-import { TaskStatus, TaskType } from "@repo/types";
+import { TaskStatus, TaskType, Task } from "@repo/types";
 
 export interface TaskFilters {
   search: string;
@@ -6,6 +6,8 @@ export interface TaskFilters {
   status: TaskStatus | "all";
 
   type: TaskType | "all";
+
+  cachedTasks: Record<string, Task>;
 
   page: number;
 

@@ -124,16 +124,6 @@ export default function HomePage() {
             Reset Filters
           </button>
 
-          <Pagination
-            currentPage={page}
-            pageSize={pageSize}
-            total={total}
-            onChange={(page) => {
-              dispatch(taskActions.setPage(page));
-              dispatch(fetchTasks({ page, pageSize }));
-            }}
-          />
-
           {/* Filter */}
 
           {/* Sort */}
@@ -145,6 +135,15 @@ export default function HomePage() {
             loading={loading}
             selectedTaskId={selectedTask?.id ?? null}
             onSelect={(task) => dispatch(taskActions.setSelectedTask(task.id))}
+          />
+          <Pagination
+            currentPage={page}
+            pageSize={pageSize}
+            total={total}
+            onChange={(page) => {
+              dispatch(taskActions.setPage(page));
+              dispatch(fetchTasks({ page, pageSize }));
+            }}
           />
         </div>
 
