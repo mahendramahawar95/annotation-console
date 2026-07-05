@@ -142,14 +142,23 @@ const taskSlice = createSlice({
     setSort(
       state,
       action: PayloadAction<{
-        sortBy: TaskFilters["sortBy"];
-
-        sortOrder: TaskFilters["sortOrder"];
+        sortBy: "updatedAt" | "title" | "annotationCount";
+        sortOrder: "asc" | "desc";
       }>,
     ) {
       state.filters.sortBy = action.payload.sortBy;
 
       state.filters.sortOrder = action.payload.sortOrder;
+    },
+    setSortBy(
+      state,
+      action: PayloadAction<"updatedAt" | "title" | "annotationCount">,
+    ) {
+      state.filters.sortBy = action.payload;
+    },
+
+    setSortOrder(state, action: PayloadAction<"asc" | "desc">) {
+      state.filters.sortOrder = action.payload;
     },
 
     setStale(state, action: PayloadAction<boolean>) {

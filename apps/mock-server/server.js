@@ -1,8 +1,8 @@
+/* eslint-disable no-console */
 import express from "express";
 import cors from "cors";
 import http from "http";
 import { WebSocketServer } from "ws";
-import { warn } from "console";
 
 const app = express();
 app.use(cors());
@@ -175,5 +175,6 @@ wss.on("connection", (ws) => {
 });
 
 server.listen(4000, () => {
-  warn.log("Mock server running at http://localhost:4000");
+  // eslint-disable-next-line no-undef
+  console.log("Mock server running at http://localhost:4000");
 });

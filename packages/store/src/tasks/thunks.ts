@@ -5,11 +5,16 @@ import { loadTasksCache, saveTasksCache } from "@repo/cache";
 
 import { taskActions } from "./taskSlice";
 
+interface FetchTasksParams {
+  page: number;
+  pageSize: number;
+}
+
 export const initializeTasks = createAsyncThunk(
   "tasks/initialize",
   async (_, { dispatch, rejectWithValue }) => {
     try {
-      // Load cached tasks first
+      // 1. Load cache
       const cache = await loadTasksCache();
 
       if (cache) {
@@ -18,7 +23,7 @@ export const initializeTasks = createAsyncThunk(
         dispatch(taskActions.setStale(true));
       }
 
-      // Fetch fresh tasks
+      // 2. Fetch first page
       const response = await getTasks({
         page: 1,
         pageSize: 20,
@@ -28,10 +33,35 @@ export const initializeTasks = createAsyncThunk(
       dispatch(taskActions.setTotal(response.total));
       dispatch(taskActions.setStale(false));
 
-      // Update cache
+      // 3. Save cache
       await saveTasksCache(response.items, response.total);
 
-      return response.items;
+      return response;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchTasks = createAsyncThunk(
+  "tasks/fetchTasks",
+  async (
+    { page, pageSize }: FetchTasksParams,
+    { dispatch, rejectWithValue },
+  ) => {
+    try {
+      const response = await getTasks({
+        page,
+        pageSize,
+      });
+
+      dispatch(taskActions.setTasks(response.items));
+      dispatch(taskActions.setTotal(response.total));
+
+      // Update cache with the latest page
+      await saveTasksCache(response.items, response.total);
+
+      return response;
     } catch (error) {
       return rejectWithValue(error);
     }

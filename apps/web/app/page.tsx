@@ -12,6 +12,7 @@ import {
   selectSelectedTask,
   selectIsStale,
   taskActions,
+  fetchTasks,
 } from "@repo/store";
 
 import TaskTable from "@/components/tasks/TaskTable";
@@ -19,6 +20,10 @@ import TaskDetails from "@/components/tasks/TaskDetails";
 
 import useTaskFeed from "@/hooks/useTaskFeed";
 import { useTaskSummary } from "@/hooks/useTaskSummary";
+import SearchBar from "@/components/tasks/SearchBar";
+import FilterBar from "@/components/tasks/FilterBar";
+import SortDropdown from "@/components/tasks/SortDropdown";
+import Pagination from "@/components/tasks/Pagination";
 
 export default function HomePage() {
   const dispatch = useAppDispatch();
@@ -34,6 +39,17 @@ export default function HomePage() {
   const stale = useAppSelector(selectIsStale);
 
   const selectedTask = useAppSelector(selectSelectedTask);
+
+  const search = useAppSelector((state) => state.tasks.filters.search ?? "");
+  const status = useAppSelector((state) => state.tasks.filters.status ?? "all");
+  const type = useAppSelector((state) => state.tasks.filters.type ?? "all");
+  const sortBy = useAppSelector((state) => state.tasks.filters.sortBy);
+  const sortOrder = useAppSelector((state) => state.tasks.filters.sortOrder);
+  const page = useAppSelector((state) => state.tasks.filters.page ?? 1);
+  const pageSize = useAppSelector(
+    (state) => state.tasks.filters.pageSize ?? 10,
+  );
+  const total = useAppSelector((state) => state.tasks.total ?? tasks.length);
 
   useEffect(() => {
     dispatch(initializeTasks());
@@ -60,6 +76,47 @@ export default function HomePage() {
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-7">
           {/* Search */}
+
+          <SearchBar
+            value={search}
+            onChange={(value) => dispatch(taskActions.setSearch(value))}
+          />
+
+          <FilterBar
+            status={status}
+            type={type}
+            onStatusChange={(value) =>
+              dispatch(taskActions.setStatusFilter(value))
+            }
+            onTypeChange={(value) => dispatch(taskActions.setTypeFilter(value))}
+          />
+
+          <SortDropdown
+            value={sortBy}
+            onChange={(value) => dispatch(taskActions.setSortBy(value))}
+          />
+          <select
+            className="rounded border p-2"
+            value={sortOrder}
+            onChange={(e) =>
+              dispatch(
+                taskActions.setSortOrder(e.target.value as "asc" | "desc"),
+              )
+            }
+          >
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select>
+
+          <Pagination
+            currentPage={page}
+            pageSize={pageSize}
+            total={total}
+            onChange={(page) => {
+              dispatch(taskActions.setPage(page));
+              dispatch(fetchTasks({ page, pageSize }));
+            }}
+          />
 
           {/* Filter */}
 
