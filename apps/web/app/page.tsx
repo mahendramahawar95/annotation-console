@@ -108,6 +108,22 @@ export default function HomePage() {
             <option value="asc">Ascending</option>
           </select>
 
+          <button
+            onClick={() => {
+              dispatch(taskActions.resetFilters());
+
+              dispatch(
+                fetchTasks({
+                  page: 1,
+                  pageSize: 20,
+                }),
+              );
+            }}
+            className="rounded bg-gray-200 px-4 py-2 hover:bg-gray-300"
+          >
+            Reset Filters
+          </button>
+
           <Pagination
             currentPage={page}
             pageSize={pageSize}

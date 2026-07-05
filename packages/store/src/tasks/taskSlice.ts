@@ -8,6 +8,18 @@ import type { Task } from "@repo/types";
 
 import type { TaskFilters } from "./types";
 
+const defaultFilters: TaskFilters = {
+  search: "",
+  status: "all",
+  type: "all",
+
+  page: 1,
+  pageSize: 20,
+
+  sortBy: "updatedAt",
+  sortOrder: "desc",
+};
+
 const filters: TaskFilters = {
   search: "",
 
@@ -166,6 +178,9 @@ const taskSlice = createSlice({
     },
     upsertTask(state, action: PayloadAction<Task>) {
       tasksAdapter.upsertOne(state, action.payload);
+    },
+    resetFilters(state) {
+      state.filters = defaultFilters;
     },
   },
 });
