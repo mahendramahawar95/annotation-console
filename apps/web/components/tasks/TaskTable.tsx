@@ -56,6 +56,7 @@ export default function TaskTable({
   tasks,
   loading,
   selectedTaskId,
+  onSelect,
 }: TaskTableProps) {
   if (loading) {
     return <Loading />;
@@ -92,6 +93,7 @@ export default function TaskTable({
           {tasks.map((task, index) => (
             <tr
               key={task.id}
+              onClick={() => onSelect(task)}
               className={`cursor-pointer border-t transition hover:bg-gray-50 ${
                 selectedTaskId === task.id ? "bg-blue-50" : ""
               }`}

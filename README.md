@@ -1,58 +1,174 @@
-# Turborepo Tailwind CSS starter
+# Annotation Activity Console
 
-This Turborepo starter is maintained by the Turborepo core team.
+A frontend take-home assessment built with **Next.js**, **React**, **TypeScript**, **Redux Toolkit**, and **Tailwind CSS**.
 
-## Using this example
+The application displays annotation tasks from a mock backend, keeps them synchronized via WebSocket events, streams AI-generated summaries safely, and caches data locally using IndexedDB.
 
-Run the following command:
+---
 
-```sh
-npx create-turbo@latest -e with-tailwind
+## Tech Stack
+
+Next.js (App Router)
+React 18
+TypeScript (Strict Mode)
+Redux Toolkit
+Tailwind CSS
+IndexedDB (localforage)
+WebSocket
+Server-Sent Events (Streaming)
+Jest + React Testing Library
+
+---
+
+## Prerequisites
+
+The project was developed using:
+
+Node.js:`v24.14.0`
+pnpm: `10.31.0`
+
+You can verify your versions with:
+
+```bash
+node -v
+pnpm -v
 ```
 
-## What's inside?
+---
 
-This Turborepo includes the following packages/apps:
+## Project Structure
 
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `web`: another [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `ui`: a stub React component library with [Tailwind CSS](https://tailwindcss.com/) shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Building packages/ui
-
-This example is set up to produce compiled styles for `ui` components into the `dist` directory. The component `.tsx` files are consumed by the Next.js apps directly using `transpilePackages` in `next.config.ts`. This was chosen for several reasons:
-
-- Make sharing one `tailwind.config.ts` to apps and packages as easy as possible.
-- Make package compilation simple by only depending on the Next.js Compiler and `tailwindcss`.
-- Ensure Tailwind classes do not overwrite each other. The `ui` package uses a `ui-` prefix for it's classes.
-- Maintain clear package export boundaries.
-
-Another option is to consume `packages/ui` directly from source without building. If using this option, you will need to update the `tailwind.config.ts` in your apps to be aware of your package locations, so it can find all usages of the `tailwindcss` class names for CSS compilation.
-
-For example, in [tailwind.config.ts](packages/tailwind-config/tailwind.config.ts):
-
-```js
-  content: [
-    // app content
-    `src/**/*.{js,ts,jsx,tsx}`,
-    // include packages if not transpiling
-    "../../packages/ui/*.{js,ts,jsx,tsx}",
-  ],
+```text
+.
+├── apps
+│   └── web              # Next.js application
+├── packages
+│   ├── api              # API client
+│   ├── cache            # IndexedDB helpers
+│   ├── store            # Redux Toolkit store
+│   ├── types            # Shared TypeScript types
+│   └── ui               # Shared UI components
+├── mock-server          # Mock REST + WebSocket + SSE server
+└── package.json
 ```
 
-If you choose this strategy, you can remove the `tailwindcss` and `autoprefixer` dependencies from the `ui` package.
+---
 
-### Utilities
+## Installation
 
-This Turborepo has some additional tools already setup for you:
+Clone the repository:
 
-- [Tailwind CSS](https://tailwindcss.com/) for styles
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+```bash
+git clone <repository-url>
+cd <repository-name>
+```
+
+Install dependencies:
+
+```bash
+pnpm install
+```
+
+---
+
+## Start the Mock Server
+
+Open a new terminal:
+
+```bash
+cd mock-server
+pnpm install
+pnpm mock
+```
+
+The mock server will start on:
+
+```text
+REST API
+http://localhost:4000
+
+WebSocket
+ws://localhost:4000/ws
+```
+
+---
+
+## Start the Frontend
+
+Open another terminal in the project root:
+
+```bash
+pnpm dev
+```
+
+Open:
+
+```text
+http://localhost:3001
+```
+
+(or the port configured by your Next.js app)
+
+---
+
+## Running Tests
+
+```bash
+pnpm test
+```
+
+---
+
+## Features
+
+Typed API normalization
+Redux Toolkit Entity Adapter
+Search
+Status filter
+Type filter
+Sorting
+Server-side pagination
+Task detail panel
+Live WebSocket updates
+Streaming AI summaries
+Safe Markdown rendering with sanitization
+IndexedDB cache with stale indication
+Memoized selectors
+Unit and component tests
+
+---
+
+## Architecture
+
+REST API is the source of truth for paginated task data.
+Redux Entity Adapter stores normalized task entities.
+WebSocket events update existing tasks in real time.
+AI summaries are streamed incrementally using Server-Sent Events (SSE).
+Untrusted markdown is sanitized before rendering.
+IndexedDB provides instant cached data while fresh data is fetched in the background.
+
+---
+
+## Notes
+
+The mock server provided for the assessment has **not been modified**.
+Unknown task types and inconsistent backend data are normalized before entering application state.
+Loading, error, stale-cache, and empty states are handled explicitly.
+
+---
+
+## Development
+
+Build the application:
+
+```bash
+pnpm build
+```
+
+Run production mode:
+
+```bash
+pnpm start
+```
+
+Contact : 7737813122 for any query
